@@ -1,11 +1,24 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MIV Media — Coming Soon</title>
-  <meta name="description" content="MIV Media – Make It Visible. Unsere neue Website befindet sich aktuell im Aufbau. Kontakt: info@miv.media" />
+  <meta name="description" content="MIV Media – Make It Visible. Brand Strategy, Film & Content Production, Social Media & Web Design. Based in Switzerland, working worldwide. Contact: info@miv.media" />
   <meta name="theme-color" content="#1E242B" />
+
+  <!-- Open Graph / Social Sharing Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://miv.media/" />
+  <meta property="og:title" content="MIV Media — Make It Visible" />
+  <meta property="og:description" content="Brand Strategy · Film & Content Production · Social Media · Web Design. Based in Switzerland · Working Worldwide. Contact: info@miv.media" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MIV Media — Make It Visible" />
+  <meta name="twitter:description" content="Brand Strategy · Film & Content Production · Social Media · Web Design. Contact: info@miv.media" />
+
+  <!-- Custom SVG Favicon in Brand Colors -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231E5EFF'/%3E%3Cstop offset='100%25' stop-color='%231443BD'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23F5F7F9' font-family='Arial, Helvetica, sans-serif' font-weight='800' font-size='22' letter-spacing='1'%3EMIV%3C/text%3E%3C/svg%3E" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -73,6 +86,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
     }
 
     .brand {
@@ -109,6 +123,45 @@
       font-weight: 500;
     }
 
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: rgba(245, 247, 249, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--lichtgrau);
+    }
+
+    .lang-btn.active {
+      background-color: var(--kobalt);
+      color: var(--lichtgrau);
+      box-shadow: 0 4px 12px rgba(30, 94, 255, 0.35);
+    }
+
     .status-pill {
       display: inline-flex;
       align-items: center;
@@ -122,6 +175,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--lichtgrau);
+      white-space: nowrap;
     }
 
     .status-dot {
@@ -146,11 +200,19 @@
     }
 
     main {
-      padding-top: 56px;
-      padding-bottom: 56px;
+      padding-top: 48px;
+      padding-bottom: 48px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-bottom: 18px;
     }
 
     .eyebrow {
@@ -159,16 +221,35 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--kobalt);
-      margin-bottom: 18px;
+    }
+
+    .location-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: rgba(245, 247, 249, 0.04);
+      border: 1px solid var(--border);
+    }
+
+    .location-badge svg {
+      width: 13px;
+      height: 13px;
+      color: var(--kobalt);
+      flex-shrink: 0;
     }
 
     h1 {
-      font-size: clamp(2.4rem, 6vw, 4.35rem);
+      font-size: clamp(2.35rem, 6vw, 4.25rem);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.03em;
       max-width: 780px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     h1 .accent {
@@ -176,16 +257,35 @@
     }
 
     .subtitle {
-      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      font-size: clamp(1.02rem, 2vw, 1.18rem);
       line-height: 1.65;
       color: var(--muted);
-      max-width: 580px;
-      margin-bottom: 42px;
+      max-width: 600px;
+      margin-bottom: 26px;
+    }
+
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 36px;
+      max-width: 680px;
+    }
+
+    .service-pill {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--lichtgrau);
+      background-color: rgba(30, 94, 255, 0.12);
+      border: 1px solid rgba(30, 94, 255, 0.32);
+      padding: 7px 14px;
+      border-radius: 999px;
     }
 
     .contact-box {
       width: 100%;
-      max-width: 560px;
+      max-width: 620px;
       background-color: rgba(36, 43, 52, 0.78);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
@@ -221,18 +321,18 @@
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 9px;
-      padding: 13px 22px;
+      gap: 8px;
+      padding: 12px 18px;
       border-radius: 11px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -262,10 +362,45 @@
       border-color: rgba(245, 247, 249, 0.22);
     }
 
+    .btn.copied-state {
+      background-color: rgba(30, 94, 255, 0.18);
+      border-color: var(--kobalt);
+      color: var(--lichtgrau);
+    }
+
     .btn svg {
-      width: 17px;
-      height: 17px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
+    }
+
+    .copy-feedback {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .fallback-box {
+      display: none;
+      margin-top: 12px;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .fallback-box.show {
+      display: flex;
+    }
+
+    .fallback-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background-color: var(--anthrazit-dark);
+      color: var(--lichtgrau);
+      font-family: inherit;
+      font-size: 0.9rem;
     }
 
     footer {
@@ -281,9 +416,15 @@
       color: var(--muted);
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       header {
         padding-top: 24px;
+        flex-wrap: wrap;
+      }
+      .header-controls {
+        width: 100%;
+        justify-content: space-between;
+        margin-top: 8px;
       }
       .status-pill {
         padding: 6px 11px;
@@ -303,70 +444,266 @@
 </head>
 <body>
   <header>
-    <a href="#" class="brand" aria-label="MIV Media Startseite">
+    <a href="#" class="brand" aria-label="MIV Media Home">
       <div class="brand-mark">MIV</div>
       <div class="brand-name">MIV <span>Media</span></div>
     </a>
-    <div class="status-pill">
-      <span class="status-dot"></span>
-      Coming Soon
+    <div class="header-controls">
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+      </div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">Coming Soon</span>
+      </div>
     </div>
   </header>
 
   <main>
-    <p class="eyebrow">Make It Visible</p>
-    <h1>Unsere neue Website <span class="accent">entsteht gerade.</span></h1>
-    <p class="subtitle">
-      Wir arbeiten aktuell an unserem neuen digitalen Auftritt. Für Projektanfragen, Kooperationen oder einen ersten Austausch sind wir bereits direkt per E-Mail erreichbar.
+    <div class="meta-row">
+      <p class="eyebrow">Make It Visible</p>
+      <div class="location-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span id="locationText">Switzerland · Working Worldwide</span>
+      </div>
+    </div>
+
+    <h1 id="headline">Our new website <span class="accent">is in the making.</span></h1>
+    <p class="subtitle" id="subtitle">
+      We are currently crafting our new digital presence. For project inquiries, collaborations, or a discovery call, you can already reach us directly by email.
     </p>
 
+    <div class="services-list" aria-label="Core Services">
+      <span class="service-pill" id="srv1">Brand Strategy</span>
+      <span class="service-pill" id="srv2">Film &amp; Content Production</span>
+      <span class="service-pill" id="srv3">Social Media</span>
+      <span class="service-pill" id="srv4">Web Design</span>
+    </div>
+
     <div class="contact-box">
-      <div class="contact-label">Direkter Kontakt</div>
-      <a href="mailto:info@miv.media" class="email-display">info@miv.media</a>
+      <div class="contact-label" id="contactLabel">Direct Contact &amp; Booking</div>
+      <a href="mailto:info@miv.media?subject=Inquiry%20%E2%80%93%20MIV%20Media" class="email-display" id="emailLink">info@miv.media</a>
       <div class="actions">
-        <a href="mailto:info@miv.media?subject=Anfrage%20%E2%80%93%20MIV%20Media" class="btn btn-primary">
+        <a href="mailto:info@miv.media?subject=Inquiry%20%E2%80%93%20MIV%20Media" class="btn btn-primary" id="emailBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"></rect>
             <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
           </svg>
-          E-Mail schreiben
+          <span id="emailBtnText">Send Email</span>
         </a>
-        <button type="button" class="btn btn-secondary" id="copyBtn" onclick="copyEmail()">
+        <a href="mailto:info@miv.media?subject=Discovery%20Call%20Request%20%E2%80%93%20MIV%20Media&body=Hello%20MIV%20Media%2C%0A%0AI%20would%20like%20to%20schedule%20a%20short%20discovery%20call.%0A%0AName%3A%20%0ACompany%3A%20%0APreferred%20date%2Ftime%3A%20" class="btn btn-secondary" id="callBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span id="callBtnText">Book a Call</span>
+        </a>
+        <button type="button" class="btn btn-secondary" id="copyBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
-          <span id="copyText">Adresse kopieren</span>
+          <span id="copyText">Copy Address</span>
         </button>
       </div>
+
+      <div class="fallback-box" id="fallbackBox">
+        <input type="text" class="fallback-input" id="fallbackInput" value="info@miv.media" readonly aria-label="Email address" />
+      </div>
+      <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
     </div>
   </main>
 
   <footer>
-    <span>&copy; 2026 MIV Media. Alle Rechte vorbehalten.</span>
+    <span id="footerCopy">&copy; 2026 MIV Media · Switzerland. All rights reserved.</span>
     <span>Make It Visible</span>
   </footer>
 
   <script>
-    function copyEmail() {
-      const email = "info@miv.media";
-      const label = document.getElementById("copyText");
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(email).then(() => {
-          label.textContent = "Kopiert!";
-          setTimeout(() => { label.textContent = "Adresse kopieren"; }, 2200);
-        });
-      } else {
-        const temp = document.createElement("input");
-        temp.value = email;
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        label.textContent = "Kopiert!";
-        setTimeout(() => { label.textContent = "Adresse kopieren"; }, 2200);
+    const translations = {
+      en: {
+        title: "MIV Media — Coming Soon",
+        status: "Coming Soon",
+        location: "Switzerland · Working Worldwide",
+        headline: 'Our new website <span class="accent">is in the making.</span>',
+        subtitle: "We are currently crafting our new digital presence. For project inquiries, collaborations, or a discovery call, you can already reach us directly by email.",
+        srv1: "Brand Strategy",
+        srv2: "Film & Content Production",
+        srv3: "Social Media",
+        srv4: "Web Design",
+        contactLabel: "Direct Contact & Booking",
+        emailBtn: "Send Email",
+        callBtn: "Book a Call",
+        copyBtn: "Copy Address",
+        copiedBtn: "Copied!",
+        copiedMsg: "info@miv.media copied to clipboard.",
+        manualMsg: "Address selected — press Ctrl+C or Cmd+C to copy.",
+        footerCopy: "&copy; 2026 MIV Media · Switzerland. All rights reserved.",
+        mailto: "mailto:info@miv.media?subject=Inquiry%20%E2%80%93%20MIV%20Media",
+        callMailto: "mailto:info@miv.media?subject=Discovery%20Call%20Request%20%E2%80%93%20MIV%20Media&body=Hello%20MIV%20Media%2C%0A%0AI%20would%20like%20to%20schedule%20a%20short%20discovery%20call.%0A%0AName%3A%20%0ACompany%3A%20%0APreferred%20date%2Ftime%3A%20"
+      },
+      de: {
+        title: "MIV Media — Coming Soon",
+        status: "Coming Soon",
+        location: "Schweiz · Weltweit tätig",
+        headline: 'Unsere neue Website <span class="accent">entsteht gerade.</span>',
+        subtitle: "Wir arbeiten aktuell an unserem neuen digitalen Auftritt. Für Projektanfragen, Kooperationen oder ein unverbindliches Erstgespräch sind wir bereits direkt per E-Mail erreichbar.",
+        srv1: "Brand Strategy",
+        srv2: "Film & Content Production",
+        srv3: "Social Media",
+        srv4: "Webdesign",
+        contactLabel: "Direkter Kontakt & Termin",
+        emailBtn: "E-Mail schreiben",
+        callBtn: "Erstgespräch anfragen",
+        copyBtn: "Adresse kopieren",
+        copiedBtn: "Kopiert!",
+        copiedMsg: "info@miv.media wurde in die Zwischenablage kopiert.",
+        manualMsg: "Adresse markiert – drücke Strg+C oder Cmd+C zum Kopieren.",
+        footerCopy: "&copy; 2026 MIV Media · Schweiz. Alle Rechte vorbehalten.",
+        mailto: "mailto:info@miv.media?subject=Anfrage%20%E2%80%93%20MIV%20Media",
+        callMailto: "mailto:info@miv.media?subject=Terminanfrage%20Erstgespr%C3%A4ch%20%E2%80%93%20MIV%20Media&body=Hallo%20MIV%20Media%2C%0A%0Aich%20m%C3%B6chte%20gerne%20ein%20kurzes%20Erstgespr%C3%A4ch%20vereinbaren.%0A%0AName%3A%20%0AUnternehmen%3A%20%0AWunschtermin%3A%20"
+      },
+      fr: {
+        title: "MIV Media — Bientôt disponible",
+        status: "Bientôt disponible",
+        location: "Suisse · Projets internationaux",
+        headline: 'Notre nouveau site web <span class="accent">est en préparation.</span>',
+        subtitle: "Nous préparons actuellement notre nouvelle présence digitale. Pour toute demande de projet, collaboration ou appel découverte, vous pouvez déjà nous contacter directement par e-mail.",
+        srv1: "Brand Strategy",
+        srv2: "Production Film & Contenu",
+        srv3: "Social Media",
+        srv4: "Web Design",
+        contactLabel: "Contact direct & Rendez-vous",
+        emailBtn: "Envoyer un e-mail",
+        callBtn: "Demander un appel",
+        copyBtn: "Copier l'adresse",
+        copiedBtn: "Copié !",
+        copiedMsg: "info@miv.media a été copié dans le presse-papiers.",
+        manualMsg: "Adresse sélectionnée – appuyez sur Ctrl+C ou Cmd+C pour copier.",
+        footerCopy: "&copy; 2026 MIV Media · Suisse. Tous droits réservés.",
+        mailto: "mailto:info@miv.media?subject=Demande%20%E2%80%93%20MIV%20Media",
+        callMailto: "mailto:info@miv.media?subject=Demande%20d'appel%20d%C3%A9couverte%20%E2%80%93%20MIV%20Media&body=Bonjour%20MIV%20Media%2C%0A%0AJe%20souhaiterais%20planifier%20un%20premier%20appel%20d%C3%A9couverte.%0A%0ANom%20%3A%20%0AEntreprise%20%3A%20%0ACr%C3%A9neau%20souhait%C3%A9%20%3A%20"
       }
+    };
+
+    let currentLang = "en";
+    let copyTimeout = null;
+    let isCopiedState = false;
+
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      currentLang = lang;
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.title;
+      document.getElementById("statusText").textContent = t.status;
+      document.getElementById("locationText").textContent = t.location;
+      document.getElementById("headline").innerHTML = t.headline;
+      document.getElementById("subtitle").textContent = t.subtitle;
+      document.getElementById("srv1").textContent = t.srv1;
+      document.getElementById("srv2").textContent = t.srv2;
+      document.getElementById("srv3").textContent = t.srv3;
+      document.getElementById("srv4").textContent = t.srv4;
+      document.getElementById("contactLabel").textContent = t.contactLabel;
+      document.getElementById("emailBtnText").textContent = t.emailBtn;
+      document.getElementById("callBtnText").textContent = t.callBtn;
+      document.getElementById("copyText").textContent = isCopiedState ? t.copiedBtn : t.copyBtn;
+      document.getElementById("footerCopy").innerHTML = t.footerCopy;
+
+      document.getElementById("emailLink").href = t.mailto;
+      document.getElementById("emailBtn").href = t.mailto;
+      document.getElementById("callBtn").href = t.callMailto;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
     }
+
+    function markCopiedSuccess() {
+      const t = translations[currentLang];
+      const btn = document.getElementById("copyBtn");
+      const label = document.getElementById("copyText");
+      const feedback = document.getElementById("copyFeedback");
+      const fallbackBox = document.getElementById("fallbackBox");
+
+      isCopiedState = true;
+      btn.classList.add("copied-state");
+      label.textContent = t.copiedBtn;
+      feedback.textContent = t.copiedMsg;
+      fallbackBox.classList.remove("show");
+
+      if (copyTimeout) clearTimeout(copyTimeout);
+      copyTimeout = setTimeout(() => {
+        isCopiedState = false;
+        btn.classList.remove("copied-state");
+        label.textContent = translations[currentLang].copyBtn;
+        feedback.textContent = "";
+      }, 2600);
+    }
+
+    function showManualFallback() {
+      const t = translations[currentLang];
+      const fallbackBox = document.getElementById("fallbackBox");
+      const input = document.getElementById("fallbackInput");
+      const feedback = document.getElementById("copyFeedback");
+
+      fallbackBox.classList.add("show");
+      input.focus();
+      input.select();
+      try {
+        input.setSelectionRange(0, input.value.length);
+      } catch (_) {}
+      feedback.textContent = t.manualMsg;
+    }
+
+    async function copyEmail() {
+      const email = "info@miv.media";
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(email);
+          markCopiedSuccess();
+          return;
+        } catch (_) {}
+      }
+
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = email;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "fixed";
+        temp.style.top = "0";
+        temp.style.left = "0";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.focus();
+        temp.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(temp);
+
+        if (ok) {
+          markCopiedSuccess();
+          return;
+        }
+      } catch (_) {}
+
+      showManualFallback();
+    }
+
+    document.getElementById("copyBtn").addEventListener("click", copyEmail);
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    setLanguage("en");
   </script>
 </body>
 </html>
